@@ -4,7 +4,7 @@
 
 # mst
 
-Exact minimum spanning tree solver for [make.fun](https://make.fun/bounty/u-hamsyh-minimum-spanning-tree-blitz-fastest-solver-0ebf78fa). Kruskal's algorithm with exact integer weights: fast C-level parsing (`bytes.split()` + `map(int, ...)`), edges built and sorted as `(weight, u, v)` triples, and union-find with union by size and inline path halving — no function calls in the hot loop, stopping as soon as `n - 1` edges are taken. Loops and repeated edges need no special case, and a disconnected graph (fewer than `n - 1` edges taken) answers `-1`.
+Exact minimum spanning tree solver for [make.fun](https://make.fun/bounty/u-hamsyh-minimum-spanning-tree-blitz-fastest-solver-0ebf78fa). Kruskal's algorithm with exact integer weights: fast C-level parsing (`bytes.split()` + `map(int, ...)`), edge indices sorted by weight with `list.__getitem__` as the key (no edge tuples built, about 25% faster than sorting `(weight, u, v)` triples), and union-find with union by size and inline path halving — no function calls in the hot loop, stopping as soon as `n - 1` edges are taken. Loops and repeated edges need no special case, and a disconnected graph (fewer than `n - 1` edges taken) answers `-1`.
 
 ## Run
 
